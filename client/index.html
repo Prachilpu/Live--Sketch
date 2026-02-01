@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collaborative Canvas – Real-time Multi-user Drawing</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="room-row">
+      <input type="text" id="room-input" placeholder="Room ID (e.g. default)" value="default" />
+      <input type="text" id="user-name" placeholder="Your name (optional)" maxlength="20" />
+      <button type="button" id="join-btn">Join room</button>
+    </div>
+    <div class="toolbar">
+      <div class="tool-group">
+        <button type="button" id="tool-brush" class="tool active" title="Brush">Brush</button>
+        <button type="button" id="tool-eraser" class="tool" title="Eraser">Eraser</button>
+      </div>
+      <div class="tool-group">
+        <label>Color</label>
+        <input type="color" id="color-input" value="#000000" title="Stroke color" />
+      </div>
+      <div class="tool-group">
+        <label>Width</label>
+        <input type="range" id="width-input" min="1" max="50" value="4" />
+        <span id="width-label">4px</span>
+      </div>
+      <div class="tool-group">
+        <button type="button" id="undo-btn" title="Undo (global)">Undo</button>
+        <button type="button" id="redo-btn" title="Redo (global)">Redo</button>
+      </div>
+    </div>
+    <div id="status" class="status">Join a room to start drawing.</div>
+  </header>
+
+  <aside class="sidebar">
+    <h3>Online users</h3>
+    <div id="user-list" class="user-list"></div>
+  </aside>
+
+  <main class="main">
+    <div id="canvas-container" class="canvas-container"></div>
+  </main>
+
+  <!-- Socket.io client: CDN so it works when opened from npm start (5000) or Live Server (other port) -->
+  <script src="https://cdn.socket.io/4.8.3/socket.io.min.js"></script>
+  <script src="websocket.js"></script>
+  <script src="canvas.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
